@@ -10,6 +10,7 @@ import {
   Sparkles,
   Calculator
 } from 'lucide-react';
+import { BLOOM_LEVELS, bloomLabel, bloomCode } from '../../utils/bloom';
 
 interface Step4Props {
   categories: MarksCategoryConfig[];
@@ -95,6 +96,28 @@ export const Step4Distribution: React.FC<Step4Props> = ({
         ...copy[catIdx],
         module_distribution: modDist,
         num_questions: newTotal,
+      };
+      return copy;
+    });
+  };
+
+  const handleNumQuestionsChange = (catIdx: number, count: number) => {
+    const validCount = Math.max(0, isNaN(count) ? 0 : count);
+    setCategories((prev) => {
+      const copy = [...prev];
+      const modDist: Record<string, number> = {};
+      if (includedModules.length > 0) {
+        const perMod = Math.floor(validCount / includedModules.length);
+        const remainder = validCount % includedModules.length;
+        includedModules.forEach((m, mIdx) => {
+          const key = String(m.id || m.module_number);
+          modDist[key] = perMod + (mIdx < remainder ? 1 : 0);
+        });
+      }
+      copy[catIdx] = {
+        ...copy[catIdx],
+        num_questions: validCount,
+        module_distribution: modDist,
       };
       return copy;
     });
@@ -291,6 +314,9 @@ export const Step4Distribution: React.FC<Step4Props> = ({
                   className="font-bold text-sm text-slate-800 border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none"
                   placeholder="Category Name (e.g. Part A)"
                 />
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 font-bold text-indigo-700 border border-indigo-100">
+                  {cat.num_questions} {cat.num_questions === 1 ? 'Question' : 'Questions'}
+                </span>
               </div>
               <button
                 type="button"
@@ -303,7 +329,7 @@ export const Step4Distribution: React.FC<Step4Props> = ({
             </div>
 
             {/* Fields grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 items-end">
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 mb-1">
                   Question Type
@@ -320,6 +346,27 @@ export const Step4Distribution: React.FC<Step4Props> = ({
                   <option value="case-based">Case-Based</option>
                   <option value="custom">Custom</option>
                 </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-extrabold text-indigo-700 mb-1 flex items-center justify-between">
+                  <span>No. of Questions</span>
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  max="50"
+                  value={cat.num_questions === 0 ? '' : cat.num_questions}
+                  placeholder="0"
+                  onChange={(e) =>
+                    handleNumQuestionsChange(
+                      idx,
+                      e.target.value === '' ? 0 : parseInt(e.target.value, 10)
+                    )
+                  }
+                  className="w-full px-2.5 py-1.5 bg-indigo-50/70 border-2 border-indigo-300 rounded-lg text-xs font-black text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  title="Number of questions to generate for this part"
+                />
               </div>
 
               <div>
@@ -364,12 +411,10 @@ export const Step4Distribution: React.FC<Step4Props> = ({
                   className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 >
                   <option value="">Any / Balanced</option>
-                  <option value="Remember">Remember (L1)</option>
-                  <option value="Understand">Understand (L2)</option>
-                  <option value="Apply">Apply (L3)</option>
-                  <option value="Analyze">Analyze (L4)</option>
-                  <option value="Evaluate">Evaluate (L5)</option>
-                  <option value="Create">Create (L6)</option>
+                  {BLOOM_LEVELS.map((b) => (
+                    <option key={b.code} value={b.value}>{b.code} {b.name}</option>
+                  ))}
+                
                 </select>
               </div>
 

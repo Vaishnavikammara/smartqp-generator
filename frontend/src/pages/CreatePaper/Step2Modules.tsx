@@ -95,7 +95,8 @@ export const Step2Modules: React.FC<Step2Props> = ({
         handleUpdateField(index, 'isExtracting', false);
       }
     } else {
-      // If subject not yet created on backend, read text locally if text, or store file
+      // If subject not yet created on backend, call server preview extraction
+      handleUpdateField(index, 'file', file);
       if (file.name.endsWith('.txt') || file.name.endsWith('.md')) {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -104,51 +105,22 @@ export const Step2Modules: React.FC<Step2Props> = ({
         };
         reader.readAsText(file);
       } else {
-        handleUpdateField(index, 'file', file);
-        handleUpdateField(index, 'extracted_text', `Uploaded file: ${file.name}. Content will be extracted upon proceeding.`);
-        handleUpdateField(index, 'isExtracting', false);
+        const formData = new FormData();
+        formData.append('file', file);
+        try {
+          const res = await apiClient.extractPreview(formData);
+          handleUpdateField(index, 'extracted_text', res.data.extracted_text);
+          handleUpdateField(index, 'isExtracting', false);
+        } catch (err: any) {
+          handleUpdateField(
+            index,
+            'extracted_text',
+            `Uploaded file: ${file.name}. Content will be extracted upon proceeding.`
+          );
+          handleUpdateField(index, 'isExtracting', false);
+        }
       }
     }
-  };
-
-  const loadSampleDBMSModules = () => {
-    setModules([
-      {
-        module_number: 1,
-        module_name: "Module 1 – Introduction to DBMS & Relational Model",
-        original_filename: "Module1_DBMS_Intro.docx",
-        extracted_text: "Database system concepts and architecture; Data models, schemas, and instances; Three-schema architecture and data independence; Entity-Relationship (ER) model: entities, attributes, relationships, cardinality ratios, and ER-to-relational mapping; Relational Model constraints: domain constraints, key constraints, entity integrity, and referential integrity.",
-        is_included: true
-      },
-      {
-        module_number: 2,
-        module_name: "Module 2 – SQL & Relational Algebra",
-        original_filename: "Module2_SQL.docx",
-        extracted_text: "Relational algebra operations: select, project, join, set operations, division; SQL: DDL, DML, DCL commands, complex queries, nested subqueries, views, triggers, and assertion constraints; Aggregate functions, group by and having clauses.",
-        is_included: true
-      },
-      {
-        module_number: 3,
-        module_name: "Module 3 – Normalization & Schema Refinement",
-        original_filename: "Module3_Normalization.pdf",
-        extracted_text: "Functional dependencies and inference rules (Armstrong axioms); Normal forms based on primary keys: 1NF, 2NF, 3NF; Boyce-Codd Normal Form (BCNF); Multivalued dependencies and 4NF; Lossless-join decomposition and dependency preservation properties.",
-        is_included: true
-      },
-      {
-        module_number: 4,
-        module_name: "Module 4 – Transaction Management & Concurrency Control",
-        original_filename: "Module4_Transactions.pdf",
-        extracted_text: "Transaction concepts, ACID properties, transaction state diagram; Serializability: conflict serializability and view serializability; Concurrency control protocols: two-phase locking (2PL) protocol, strict 2PL, timestamp ordering protocol; Deadlock detection, prevention, and recovery mechanisms.",
-        is_included: true
-      },
-      {
-        module_number: 5,
-        module_name: "Module 5 – Storage, Indexing & Query Processing",
-        original_filename: "Module5_Indexing.docx",
-        extracted_text: "File organization, ordered indices, primary and secondary indices; B-Tree and B+ Tree index structures; Hashing techniques: static and dynamic hashing; Query evaluation steps, cost estimation, and basic query optimization heuristics.",
-        is_included: true
-      }
-    ]);
   };
 
   const handleProceed = () => {
@@ -173,22 +145,14 @@ export const Step2Modules: React.FC<Step2Props> = ({
         <div>
           <h3 className="text-sm font-bold text-slate-800">Course Plan Syllabus Modules</h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Upload files (PDF, DOCX, DOC) or enter syllabus content for each course module.
+            Upload your syllabus or lecture documents (PPT, PPTX, PDF, DOCX, DOC, TXT) for each module.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={loadSampleDBMSModules}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition"
-            title="Load ready 5-module DBMS syllabus"
-          >
-            <Sparkles className="w-3.5 h-3.5" /> Load Sample DBMS Syllabus
-          </button>
-          <button
-            type="button"
             onClick={handleAddModule}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition"
           >
             <Plus className="w-3.5 h-3.5" /> Add Module
           </button>
@@ -262,7 +226,7 @@ export const Step2Modules: React.FC<Step2Props> = ({
                     <span>{mod.original_filename ? 'Replace File' : 'Upload File'}</span>
                     <input
                       type="file"
-                      accept=".pdf,.docx,.doc,.txt"
+                      accept=".pdf,.docx,.doc,.pptx,.ppt,.txt"
                       className="hidden"
                       onChange={(e) => {
                         const file = e.target.files?.[0];

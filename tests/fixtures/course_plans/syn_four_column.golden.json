@@ -1,0 +1,143 @@
+{
+  "file": "syn_four_column.docx",
+  "details": {
+    "course_code": "CSE2201",
+    "course_name": "Operating Systems",
+    "department": "Computer Science and Engineering",
+    "semester": "IV",
+    "credits": "3-0-2-4"
+  },
+  "course_outcomes": [
+    {
+      "code": "CO1",
+      "description": "Explain the role of an operating system and process management.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO2",
+      "description": "Apply CPU scheduling algorithms to compute waiting and turnaround times.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO3",
+      "description": "Analyze synchronization problems and deadlock situations.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO4",
+      "description": "Apply paging and page-replacement policies to memory problems.",
+      "bloom_hint": ""
+    }
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Process Management",
+      "topics": [
+        {
+          "topic": "Processes",
+          "subtopics": [
+            "Process states",
+            "PCB"
+          ]
+        },
+        {
+          "topic": "Threads",
+          "subtopics": [
+            "User and kernel threads"
+          ]
+        },
+        {
+          "topic": "CPU Scheduling",
+          "subtopics": [
+            "FCFS",
+            "SJF",
+            "Round Robin",
+            "Priority scheduling"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Synchronization and Deadlocks",
+      "topics": [
+        {
+          "topic": "Critical section problem",
+          "subtopics": [
+            "Peterson's solution"
+          ]
+        },
+        {
+          "topic": "Semaphores",
+          "subtopics": [
+            "Producer-consumer problem"
+          ]
+        },
+        {
+          "topic": "Deadlocks",
+          "subtopics": [
+            "Deadlock prevention",
+            "avoidance",
+            "Banker's algorithm"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Memory Management",
+      "topics": [
+        {
+          "topic": "Paging",
+          "subtopics": [
+            "Page tables",
+            "TLB"
+          ]
+        },
+        {
+          "topic": "Segmentation",
+          "subtopics": [
+            "Segment tables"
+          ]
+        },
+        {
+          "topic": "Virtual Memory",
+          "subtopics": [
+            "Demand paging",
+            "FIFO and LRU page replacement"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Storage and File Systems",
+      "topics": [
+        {
+          "topic": "Disk Scheduling",
+          "subtopics": [
+            "FCFS",
+            "SSTF",
+            "SCAN disk scheduling"
+          ]
+        },
+        {
+          "topic": "File System Implementation",
+          "subtopics": [
+            "Allocation methods",
+            "free-space management"
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_module_or_topic_terms": [
+    "Silberschatz",
+    "Sub-topics",
+    "Hours"
+  ],
+  "expected_warnings": [],
+  "lab_items": 0,
+  "synthetic": true
+}

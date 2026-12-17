@@ -20,24 +20,11 @@ class TestSmartQPE2E(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         self.assertEqual(res.json()["status"], "healthy")
 
-        # 2. User registration
-        reg_payload = {
-            "email": "dr.sharma@presidency.edu",
-            "full_name": "Dr. Ramesh Sharma",
-            "institute_name": "Presidency University",
-            "department": "Computer Science & Engineering",
-            "password": "SecurePassword123"
-        }
-        res = self.client.post("/api/auth/register", json=reg_payload)
-        if res.status_code == 400: # Already registered in previous test
-            res = self.client.post("/api/auth/login", json={
-                "email": "dr.sharma@presidency.edu",
-                "password": "SecurePassword123"
-            })
-        self.assertEqual(res.status_code, 200)
-        data = res.json()
-        self.assertIn("access_token", data)
-        token = data["access_token"]
+        # 2. Faculty account and login.
+        # Repaired in the demo sprint: public /api/auth/register was replaced by admin-created
+        # accounts plus email OTP login, so the test now uses that real flow (OTP test path).
+        from tests.helpers import faculty_token
+        token, _ = faculty_token(self.client)
         headers = {"Authorization": f"Bearer {token}"}
 
         # 3. Create Subject / Course Plan

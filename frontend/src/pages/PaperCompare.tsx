@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import { QuestionPaper, PaperSet } from '../types';
 import { Layers, ArrowLeft, CheckCircle2, Award, BookOpen, Loader2 } from 'lucide-react';
+import { BLOOM_LEVELS, bloomLabel, bloomCode } from '../utils/bloom';
 
 export const PaperCompare: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -147,8 +148,8 @@ export const PaperCompare: React.FC = () => {
                                   {q.module_name}
                                 </span>
                                 {q.bloom_level && (
-                                  <span className="bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded font-medium">
-                                    {q.bloom_level}
+                                  <span className="bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded font-medium" title={(q as any).bloom_reason || ''}>
+                                    {bloomLabel(q)}
                                   </span>
                                 )}
                                 {q.co_level && (

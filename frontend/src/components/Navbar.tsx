@@ -1,14 +1,17 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   GraduationCap,
   Sparkles,
   LogOut,
-  Building2
+  Building2,
+  ClipboardCheck,
+  ShieldCheck
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, isAdmin, isModerator } = useAuth();
 
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
@@ -31,6 +34,28 @@ export const Navbar: React.FC = () => {
 
           {/* Actions & Profile */}
           <div className="flex items-center gap-4">
+            {isModerator && (
+              <Link
+                to="/moderator/dashboard"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 rounded-xl text-xs font-bold transition"
+                title="Switch to Moderator Portal"
+              >
+                <ClipboardCheck className="w-3.5 h-3.5 text-teal-600" />
+                <span>Moderator Portal</span>
+              </Link>
+            )}
+
+            {isAdmin && (
+              <Link
+                to="/admin/dashboard"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs font-bold transition"
+                title="Switch to Admin Portal"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                <span>Admin Portal</span>
+              </Link>
+            )}
+
             {/* User details */}
             {user && (
               <div className="flex items-center gap-2.5">

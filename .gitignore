@@ -25,3 +25,33 @@ backend/exports/*
 .idea/
 .DS_Store
 bin/
+
+# Demo sprint additions
+.venv/
+backups/
+papers/
+uploads/
+dist/
+loop.log
+backend.zip
+base paper.pdf
+literature survey.txt
+Literature_Survey_Table.docx
+survey paper.docx
+project.docx
+project.pdf
+VAISHNAVI_PU.pptx
+create_docx.py
+backend/.env
+*.env.local
+.pytest_cache/
+
+# Local-only: tool settings, debug scripts, caches, presentations and files with personal data
+.claude/
+scratch/
+backend/cache/
+*.npz
+SmartQP_Final_Review*.pptx
+SmartQP_Final_Review_Presentation_Guide.docx
+send_to_all_presidency.py
+scripts/integrate_previous_data.py

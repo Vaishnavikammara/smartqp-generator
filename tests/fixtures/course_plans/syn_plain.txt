@@ -1,0 +1,30 @@
+EXAMPLE UNIVERSITY
+Department of Computer Science
+
+Course Code: CS2101
+Course Name: Data Structures and Algorithms
+Credits (L-T-P-C): 3-1-0-4
+Semester: III
+
+COURSE OUTCOMES:
+CO1: Describe the basic data structures and their operations.
+CO2: Apply sorting and searching algorithms to solve problems.
+CO3: Analyse the time complexity of recursive algorithms.
+CO4: Design graph algorithms for shortest path problems.
+
+COURSE CONTENT:
+Module 1: Linear Data Structures
+Arrays: insertion, deletion; Linked Lists: singly linked lists, doubly linked lists; Stacks and Queues
+Module 2: Sorting and Searching
+Sorting algorithms: bubble sort, merge sort, quick sort; Binary search
+Module 3: Recursion and Complexity
+Recurrence relations; Master theorem; Asymptotic notation: Big O, Omega, Theta
+Module 4: Graph Algorithms
+Graph representation: adjacency matrix, adjacency list; Shortest paths: Dijkstra, Bellman-Ford; Minimum spanning trees
+
+TEXT BOOKS:
+1. Cormen, T. H. Introduction to Algorithms. MIT Press, 2009.
+
+ASSESSMENT:
+Mid-Term Examination 50 marks
+End-Term Examination 100 marks

@@ -29,7 +29,7 @@ export const Step5Generating: React.FC<Step5Props> = ({
     if (error) return;
     const interval = setInterval(() => {
       setCurrentStage((prev) => (prev < stages.length - 1 ? prev + 1 : prev));
-    }, 2800);
+    }, 1200);
     return () => clearInterval(interval);
   }, [error]);
 
@@ -105,10 +105,6 @@ export const Step5Generating: React.FC<Step5Props> = ({
                 </div>
               );
             })}
-          </div>
-
-          <div className="text-xs text-slate-400 italic">
-            This typically takes 8–15 seconds depending on number of sets and syllabus length.
           </div>
         </div>
       )}

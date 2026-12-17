@@ -6,6 +6,9 @@ interface AuthContextType {
   user: User | null;
   token: string | null;
   isLoading: boolean;
+  isAdmin: boolean;
+  isFaculty: boolean;
+  isModerator: boolean;
   login: (token: string, user: User) => void;
   logout: () => void;
   refreshUser: () => Promise<void>;
@@ -62,8 +65,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const userRolesList = (): string[] => {
+    if (!user) return [];
+    if (Array.isArray(user.roles)) return user.roles.map(r => r.toLowerCase());
+    if (typeof user.roles === 'string') return user.roles.split(',').map(r => r.trim().toLowerCase());
+    return [user.role?.toLowerCase() || 'faculty'];
+  };
+
+  const roles = userRolesList();
+  const isAdmin = user?.role === 'admin' || roles.includes('admin');
+  const isFaculty = user?.role === 'faculty' || roles.includes('faculty');
+  const isModerator = (user?.role === 'moderator' || roles.includes('moderator')) && user?.moderator_enabled !== false;
+
   return (
-    <AuthContext.Provider value={{ user, token, isLoading, login, logout, refreshUser }}>
+    <AuthContext.Provider value={{ user, token, isLoading, isAdmin, isFaculty, isModerator, login, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

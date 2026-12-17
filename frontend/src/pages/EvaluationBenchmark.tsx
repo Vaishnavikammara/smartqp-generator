@@ -14,8 +14,9 @@ import {
 
 export const EvaluationBenchmark: React.FC = () => {
   const [dataset, setDataset] = useState<any>(null);
-  const [threshold, setThreshold] = useState<number>(0.85);
+  const [threshold, setThreshold] = useState<number>(0.80);
   const [benchmarkResult, setBenchmarkResult] = useState<any>(null);
+  const [thresholdMatrix, setThresholdMatrix] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isFetchingDataset, setIsFetchingDataset] = useState(true);
 
@@ -25,9 +26,18 @@ export const EvaluationBenchmark: React.FC = () => {
       .then((res) => {
         setDataset(res.data);
         setIsFetchingDataset(false);
-        runBenchmark(0.85);
+        runBenchmark(0.80);
       })
       .catch(() => setIsFetchingDataset(false));
+
+    apiClient
+      .getThresholdMatrix()
+      .then((res) => {
+        if (res.data?.table_5_3) {
+          setThresholdMatrix(res.data.table_5_3);
+        }
+      })
+      .catch((err) => console.error('Failed to load threshold matrix', err));
   }, []);
 
   const runBenchmark = async (thresh: number) => {
@@ -140,6 +150,86 @@ export const EvaluationBenchmark: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Table 5.3: Duplicate detection accuracy for different thresholds */}
+      {thresholdMatrix && thresholdMatrix.length > 0 && (
+        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+            <div>
+              <h3 className="font-bold text-sm text-slate-900">
+                Table 5.3: Duplicate Detection Accuracy for Different Thresholds (θ)
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Evaluated against the labeled dataset containing exact duplicates, reworded duplicates, and distinct question pairs.
+              </p>
+            </div>
+            <span className="text-xs font-mono font-bold bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl border border-indigo-100">
+              Calibrated Optimal θ = 0.80
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 text-slate-500 font-bold uppercase text-[10px] tracking-wider">
+                <tr>
+                  <th className="px-5 py-3">Threshold θ</th>
+                  {thresholdMatrix.map((item) => (
+                    <th key={item.threshold} className="px-4 py-3 text-center font-mono">
+                      {item.threshold.toFixed(2)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 font-mono">
+                <tr className="hover:bg-slate-50/50">
+                  <td className="px-5 py-3 font-bold text-slate-800 font-sans">Accuracy (%)</td>
+                  {thresholdMatrix.map((item) => (
+                    <td
+                      key={item.threshold}
+                      className={`px-4 py-3 text-center font-bold ${
+                        item.accuracy_percent === 100
+                          ? 'text-emerald-600 bg-emerald-50/50'
+                          : 'text-slate-700'
+                      }`}
+                    >
+                      {item.accuracy_percent.toFixed(1)}%
+                    </td>
+                  ))}
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="px-5 py-3 font-bold text-slate-800 font-sans">Duplicates found</td>
+                  {thresholdMatrix.map((item) => (
+                    <td key={item.threshold} className="px-4 py-3 text-center text-slate-700">
+                      {item.duplicates_found}
+                    </td>
+                  ))}
+                </tr>
+                <tr className="hover:bg-slate-50/50 text-slate-500 text-[11px]">
+                  <td className="px-5 py-2.5 font-sans font-medium">Precision / Recall</td>
+                  {thresholdMatrix.map((item) => (
+                    <td key={item.threshold} className="px-4 py-2.5 text-center">
+                      {item.precision_percent}% / {item.recall_percent}%
+                    </td>
+                  ))}
+                </tr>
+                <tr className="hover:bg-slate-50/50 text-slate-500 text-[11px]">
+                  <td className="px-5 py-2.5 font-sans font-medium">F1-Score</td>
+                  {thresholdMatrix.map((item) => (
+                    <td
+                      key={item.threshold}
+                      className={`px-4 py-2.5 text-center font-bold ${
+                        item.f1_score >= 0.95 ? 'text-indigo-600' : ''
+                      }`}
+                    >
+                      {item.f1_score.toFixed(2)}
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* Benchmark Pairwise Results Table */}
       {benchmarkResult && (

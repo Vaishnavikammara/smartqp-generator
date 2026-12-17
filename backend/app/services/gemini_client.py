@@ -33,7 +33,9 @@ class GeminiClient:
         self.model_name = model_name or os.getenv("GEMINI_MODEL") or GEMINI_MODEL or DEFAULT_GEMINI_MODEL
 
     def is_configured(self) -> bool:
-        """Check if an API key is available."""
+        """Check if an API key is available. Always False in SMARTQP_LLM_MODE=mock (offline, deterministic)."""
+        if (os.getenv("SMARTQP_LLM_MODE") or "").strip().lower() == "mock":
+            return False
         return bool(self.api_key and self.api_key.strip())
 
     def verify_connection(self) -> Dict[str, Any]:
@@ -173,7 +175,8 @@ class GeminiClient:
             "3. STRICT UNIQUENESS: Every question in this set MUST be completely unique and ask about a distinct topic. Do NOT ask slight rephrasings of the same concept.\n"
             "4. CROSS-SET NON-REPETITION: DO NOT repeat or overlap with questions already generated in other sets.\n"
             "5. Assign realistic Bloom's Taxonomy levels (Remember, Understand, Apply, Analyze, Evaluate, Create) and authentic Course Outcome mappings.\n"
-            "6. Output ONLY a valid JSON array of objects. Do not wrap with extra markdown explanations."
+            "6. STRICTLY IGNORE PRESENTATION METADATA & PRESENTER NAMES: NEVER generate questions asking about slide numbers (e.g. 'Slide 1', 'Slide 2'), presenter/author names, student names, roll numbers (e.g. '20252AIE0016'), or presentation markers ('Presented by', 'Submitted by', 'Agenda', 'Conclusion', 'Thank you'). Only generate questions testing authentic technical, theoretical, or practical concepts from the main syllabus.\n"
+            "7. Output ONLY a valid JSON array of objects. Do not wrap with extra markdown explanations."
         )
 
         user_prompt = f"""Generate exactly {count_needed} distinct, high-quality examination questions for:
@@ -265,6 +268,71 @@ Return ONLY a single valid JSON object:
   "bloom_level": "{bloom_level or 'Apply'}",
   "difficulty": "{difficulty}",
   "syllabus_reference": "Specific topic from syllabus"
+}}
+"""
+        response_text = self.generate_raw_content(system_prompt, user_prompt)
+        obj = self._extract_single_json_object(response_text)
+        return obj
+
+    def generate_choice_alternative_question(
+        self,
+        set_label: str,
+        question_type: str,
+        marks: int,
+        module_name: str,
+        syllabus_context: str,
+        alternative_a_text: str,
+        all_existing_questions: List[str],
+        difficulty: str = "Medium",
+        co_level: Optional[str] = None,
+        bloom_level: Optional[str] = None,
+        alternative_label: str = "b"
+    ) -> Optional[Dict[str, Any]]:
+        """
+        Generates alternative (b) for an Either/Or internal choice question pair.
+        Guarantees distinct topic coverage from alternative (a), equal marks, and comparable difficulty.
+        """
+        system_prompt = (
+            "You are SmartQP, an expert university examination generator. "
+            f"You are generating alternative ({alternative_label}) for an EITHER / OR internal choice question pair. "
+            "STRICT RULES:\n"
+            f"1. Alternative ({alternative_label}) must be a completely DIFFERENT question on a DISTINCT concept or topic within {module_name}.\n"
+            f"2. Do NOT duplicate, rephrase, or overlap with alternative (a).\n"
+            f"3. Must carry exactly {marks} Marks and have comparable difficulty ({difficulty}).\n"
+            "4. NEVER mention module numbers or 'alternative' in the question text. Only provide pure examination question text."
+        )
+        existing_sample = "\n- ".join(all_existing_questions[-10:]) if all_existing_questions else "None"
+        user_prompt = f"""EITHER/OR CHOICE QUESTION PAIR:
+Alternative (a) Question:
+\"{alternative_a_text}\"
+
+Generate Alternative ({alternative_label}) covering a DIFFERENT topic from the syllabus:
+- Set: {set_label}
+- Module: {module_name}
+- Marks: {marks}
+- Type: {question_type}
+- Difficulty: {difficulty}
+- Bloom's Level: {bloom_level or 'Apply'}
+- Course Outcome: {co_level or 'Matched to syllabus'}
+
+SYLLABUS GROUNDING:
+\"\"\"
+{syllabus_context}
+\"\"\"
+
+Existing questions to avoid:
+- {existing_sample}
+
+Return ONLY a single valid JSON object:
+{{
+  "question_text": "Different academic question text testing an alternative topic without module names",
+  "marks": {marks},
+  "question_type": "{question_type}",
+  "module_name": "{module_name}",
+  "co_level": "{co_level or 'CO2'}",
+  "bloom_level": "{bloom_level or 'Apply'}",
+  "difficulty": "{difficulty}",
+  "syllabus_reference": "Specific alternative topic from syllabus"
 }}
 """
         response_text = self.generate_raw_content(system_prompt, user_prompt)

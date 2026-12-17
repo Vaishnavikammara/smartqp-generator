@@ -1,0 +1,153 @@
+{
+  "file": "syn_units_dash.txt",
+  "details": {
+    "course_code": "ECE3104",
+    "course_name": "Computer Networks",
+    "semester": "VI"
+  },
+  "course_outcomes": [
+    {
+      "code": "CO1",
+      "description": "Describe layered network architectures.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO2",
+      "description": "Apply error detection and flow control techniques.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO3",
+      "description": "Analyze routing algorithms and IP addressing schemes.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO4",
+      "description": "Explain transport-layer protocols and congestion control.",
+      "bloom_hint": ""
+    }
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "INTRODUCTION AND PHYSICAL LAYER",
+      "topics": [
+        {
+          "topic": "Network topologies",
+          "subtopics": []
+        },
+        {
+          "topic": "OSI reference model",
+          "subtopics": []
+        },
+        {
+          "topic": "TCP/IP model",
+          "subtopics": []
+        },
+        {
+          "topic": "Transmission media",
+          "subtopics": []
+        },
+        {
+          "topic": "Switching techniques",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "DATA LINK LAYER",
+      "topics": [
+        {
+          "topic": "Framing",
+          "subtopics": []
+        },
+        {
+          "topic": "Error detection",
+          "subtopics": [
+            "CRC",
+            "Hamming code"
+          ]
+        },
+        {
+          "topic": "Flow control",
+          "subtopics": [
+            "Stop and wait",
+            "Sliding window"
+          ]
+        },
+        {
+          "topic": "MAC protocols",
+          "subtopics": [
+            "ALOHA",
+            "CSMA/CD"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "NETWORK LAYER",
+      "topics": [
+        {
+          "topic": "IPv4 addressing",
+          "subtopics": []
+        },
+        {
+          "topic": "Subnetting and CIDR",
+          "subtopics": []
+        },
+        {
+          "topic": "Routing algorithms",
+          "subtopics": [
+            "Distance vector",
+            "Link state",
+            "Dijkstra"
+          ]
+        },
+        {
+          "topic": "IPv6",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "TRANSPORT AND APPLICATION LAYER",
+      "topics": [
+        {
+          "topic": "UDP",
+          "subtopics": []
+        },
+        {
+          "topic": "TCP connection management",
+          "subtopics": []
+        },
+        {
+          "topic": "Congestion control",
+          "subtopics": []
+        },
+        {
+          "topic": "DNS",
+          "subtopics": []
+        },
+        {
+          "topic": "HTTP",
+          "subtopics": []
+        },
+        {
+          "topic": "SMTP",
+          "subtopics": []
+        }
+      ]
+    }
+  ],
+  "forbidden_module_or_topic_terms": [
+    "Week 1",
+    "Weekly Teaching Schedule",
+    "Tanenbaum"
+  ],
+  "expected_warnings": [],
+  "lab_items": 0,
+  "synthetic": true
+}

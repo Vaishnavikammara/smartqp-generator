@@ -1,6 +1,6 @@
 {
-  "subject": "Database Management Systems",
-  "subject_code": "CS301",
+  "subject": "Database Management Systems & Cloud Architecture",
+  "subject_code": "CS301 / CS405",
   "syllabus_excerpts": [
     {
       "module_number": 1,
@@ -26,6 +26,11 @@
       "module_number": 5,
       "module_name": "Module 5 – Storage, Indexing & Query Processing",
       "text": "File organization, ordered indices, primary and secondary indices; B-Tree and B+ Tree index structures; Hashing techniques: static and dynamic hashing; Query evaluation steps, cost estimation, and basic query optimization heuristics."
+    },
+    {
+      "module_number": 6,
+      "module_name": "Module 6 – Cloud Computing Principles & Security",
+      "text": "Cloud computing principles and service models (SaaS, PaaS, IaaS); Cloud deployment models: public, private, hybrid, and community clouds; Virtualization and hypervisors; Cloud storage, elasticity, and distributed resource scheduling; Security challenges in cloud environments: data breaches, multi-tenancy risks, identity management, and compliance."
     }
   ],
   "labeled_questions": [
@@ -94,6 +99,72 @@
       "difficulty": "Medium",
       "question_text": "Calculate the maximum number of record pointers in a B+ tree of order 4 and height 3.",
       "syllabus_relevance": true
+    },
+    {
+      "id": "QA",
+      "module": "Module 6 – Cloud Computing Principles & Security",
+      "marks": 5,
+      "question_type": "descriptive",
+      "co": "CO6",
+      "bloom_level": "Understand",
+      "difficulty": "Medium",
+      "question_text": "Explain the working principle of cloud computing.",
+      "syllabus_relevance": true
+    },
+    {
+      "id": "QB",
+      "module": "Module 6 – Cloud Computing Principles & Security",
+      "marks": 5,
+      "question_type": "descriptive",
+      "co": "CO6",
+      "bloom_level": "Understand",
+      "difficulty": "Medium",
+      "question_text": "Describe how cloud computing operates.",
+      "syllabus_relevance": true
+    },
+    {
+      "id": "QC",
+      "module": "Module 6 – Cloud Computing Principles & Security",
+      "marks": 5,
+      "question_type": "descriptive",
+      "co": "CO6",
+      "bloom_level": "Analyze",
+      "difficulty": "Medium",
+      "question_text": "Discuss the security challenges associated with cloud computing.",
+      "syllabus_relevance": true
+    },
+    {
+      "id": "QD",
+      "module": "Module 4 – Transaction Management & Concurrency",
+      "marks": 5,
+      "question_type": "short answer",
+      "co": "CO4",
+      "bloom_level": "Remember",
+      "difficulty": "Easy",
+      "question_text": "What are the key ACID properties in transaction processing? Explain each briefly.",
+      "syllabus_relevance": true
+    },
+    {
+      "id": "QE",
+      "module": "Module 4 – Transaction Management & Concurrency",
+      "marks": 5,
+      "question_type": "short answer",
+      "co": "CO4",
+      "bloom_level": "Remember",
+      "difficulty": "Easy",
+      "question_text": "Define ACID properties in a database transaction and explain their significance.",
+      "syllabus_relevance": true
+    },
+    {
+      "id": "QF",
+      "module": "Module 1 – Introduction to DBMS & Relational Model",
+      "marks": 5,
+      "question_type": "descriptive",
+      "co": "CO1",
+      "bloom_level": "Understand",
+      "difficulty": "Medium",
+      "question_text": "Explain the Three-Schema architecture and data independence in DBMS.",
+      "syllabus_relevance": true
     }
   ],
   "labeled_pairs": [
@@ -102,28 +173,70 @@
       "q1_id": "Q1",
       "q2_id": "Q2",
       "expected_duplicate": true,
-      "reason": "Both ask for advantages/necessity of normalization with an example in different wording."
+      "reason": "Reworded duplicate: Advantages vs necessity of database normalization with example."
     },
     {
       "pair_id": "P2",
       "q1_id": "Q3",
       "q2_id": "Q4",
       "expected_duplicate": true,
-      "reason": "Both ask how 2PL guarantees serializability for concurrent schedules."
+      "reason": "Reworded duplicate: Both ask how 2PL protocol ensures serializability for concurrent transactions."
     },
     {
       "pair_id": "P3",
-      "q1_id": "Q1",
-      "q2_id": "Q3",
-      "expected_duplicate": false,
-      "reason": "Different modules: Normalization vs Concurrency Control."
+      "q1_id": "QA",
+      "q2_id": "QB",
+      "expected_duplicate": true,
+      "reason": "Reworded duplicate: 'Explain working principle' vs 'Describe how operates' ask essentially the same concept."
     },
     {
       "pair_id": "P4",
+      "q1_id": "QD",
+      "q2_id": "QE",
+      "expected_duplicate": true,
+      "reason": "Reworded duplicate: Both ask definition/explanation of ACID properties in transaction processing."
+    },
+    {
+      "pair_id": "P5",
+      "q1_id": "QF",
+      "q2_id": "QF",
+      "expected_duplicate": true,
+      "reason": "Exact duplicate: Identical question text."
+    },
+    {
+      "pair_id": "P6",
+      "q1_id": "QA",
+      "q2_id": "QC",
+      "expected_duplicate": false,
+      "reason": "Distinct concepts: Working principle vs security challenges in cloud computing."
+    },
+    {
+      "pair_id": "P7",
+      "q1_id": "Q1",
+      "q2_id": "Q3",
+      "expected_duplicate": false,
+      "reason": "Different modules: Database normalization vs Two-phase locking concurrency."
+    },
+    {
+      "pair_id": "P8",
       "q1_id": "Q5",
       "q2_id": "Q6",
       "expected_duplicate": false,
-      "reason": "Completely distinct topics: SQL syntax vs B+ tree calculation."
+      "reason": "Distinct topics: SQL WHERE vs HAVING syntax vs B+ tree pointer calculation."
+    },
+    {
+      "pair_id": "P9",
+      "q1_id": "QA",
+      "q2_id": "Q5",
+      "expected_duplicate": false,
+      "reason": "Completely distinct subjects: Cloud architecture vs SQL clauses."
+    },
+    {
+      "pair_id": "P10",
+      "q1_id": "Q2",
+      "q2_id": "QD",
+      "expected_duplicate": false,
+      "reason": "Distinct topics: Normalization necessity vs ACID transaction properties."
     }
   ]
 }

@@ -1,0 +1,267 @@
+{
+  "file": "CAI2502_Deep_Learning.docx",
+  "details": {
+    "course_code": "CAI2502",
+    "course_name": "Deep Learning",
+    "credits": "3-0-0-3",
+    "contact_hours": 45,
+    "course_in_charge": "Ms. Priyanki Dutta",
+    "prerequisites": "CAI2500",
+    "semester": "V/III",
+    "academic_year": "2026-27 ODD",
+    "department": "Department of Artificial Intelligence and Robotics"
+  },
+  "course_outcomes": [
+    {
+      "code": "CO1",
+      "description": "Explain key components of neural networks, including perceptrons, activation functions, and backpropagation algorithms.",
+      "bloom_hint": "Understand"
+    },
+    {
+      "code": "CO2",
+      "description": "Explain optimization strategies, regularization techniques, and model diagnostics used in deep learning.",
+      "bloom_hint": "Understand"
+    },
+    {
+      "code": "CO3",
+      "description": "Apply Convolutional Neural Networks (CNNs), deep CNN architectures, and transfer learning techniques for image classification problems.",
+      "bloom_hint": "Apply"
+    },
+    {
+      "code": "CO4",
+      "description": "Apply Recurrent Neural Networks (RNNs), LSTMs, GRUs, and attention mechanisms for sequential and time-series prediction tasks.",
+      "bloom_hint": "Apply"
+    },
+    {
+      "code": "CO5",
+      "description": "Analyze deep unsupervised and generative models such as Autoencoders, RBMs, DBNs, SOMs, Hopfield Networks, GANs, and VAEs for generative learning applications.",
+      "bloom_hint": "Analyze"
+    }
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Foundations of Deep Learning",
+      "topics": [
+        {
+          "topic": "Fundamentals of Deep Learning and Artificial Neural Networks",
+          "subtopics": []
+        },
+        {
+          "topic": "Perceptron and Multi-Layer Perceptrons (MLPs)",
+          "subtopics": []
+        },
+        {
+          "topic": "Feedforward Neural Networks",
+          "subtopics": [
+            "structure and forward pass"
+          ]
+        },
+        {
+          "topic": "Activation Functions",
+          "subtopics": [
+            "Sigmoid",
+            "Tanh",
+            "ReLU",
+            "Leaky ReLU"
+          ]
+        },
+        {
+          "topic": "Loss Functions",
+          "subtopics": [
+            "MSE",
+            "Cross-Entropy"
+          ]
+        },
+        {
+          "topic": "Gradient Descent and Variants (SGD, Momentum)",
+          "subtopics": []
+        },
+        {
+          "topic": "Backpropagation Algorithm",
+          "subtopics": []
+        },
+        {
+          "topic": "Understanding Vanishing/Exploding Gradients",
+          "subtopics": []
+        },
+        {
+          "topic": "Building a neural network from scratch using NumPy",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Optimization, Regularization & Model Improvement",
+      "topics": [
+        {
+          "topic": "Weight Initialization Strategies",
+          "subtopics": [
+            "Xavier",
+            "He"
+          ]
+        },
+        {
+          "topic": "Overfitting vs. Underfitting",
+          "subtopics": [
+            "concepts and mitigation"
+          ]
+        },
+        {
+          "topic": "Regularization Techniques",
+          "subtopics": [
+            "L1",
+            "L2",
+            "Dropout"
+          ]
+        },
+        {
+          "topic": "Batch Normalization",
+          "subtopics": [
+            "mechanism and impact"
+          ]
+        },
+        {
+          "topic": "Optimizers",
+          "subtopics": [
+            "Adam",
+            "RMSprop",
+            "AdaGrad"
+          ]
+        },
+        {
+          "topic": "Learning Rate Scheduling",
+          "subtopics": []
+        },
+        {
+          "topic": "Early stopping and model checkpointing",
+          "subtopics": []
+        },
+        {
+          "topic": "TensorBoard for model diagnostics",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "CNNs and Deep Learning for Vision",
+      "topics": [
+        {
+          "topic": "Convolutional Neural Networks (CNNs)",
+          "subtopics": [
+            "convolution",
+            "pooling",
+            "filters"
+          ]
+        },
+        {
+          "topic": "CNN Architectures",
+          "subtopics": [
+            "LeNet",
+            "AlexNet",
+            "VGG",
+            "ResNet"
+          ]
+        },
+        {
+          "topic": "Transfer Learning and Fine-Tuning with Pre-trained Models (e.g., VGG, ResNet)",
+          "subtopics": []
+        },
+        {
+          "topic": "Use Cases in Image Classification",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "RNNs and Sequential Deep Learning Models",
+      "topics": [
+        {
+          "topic": "Recurrent Neural Networks (RNNs)",
+          "subtopics": [
+            "Vanishing Gradient Issue"
+          ]
+        },
+        {
+          "topic": "Long Short-Term Memory (LSTM) and Gated Recurrent Units (GRUs)",
+          "subtopics": []
+        },
+        {
+          "topic": "Attention Mechanism Basics",
+          "subtopics": []
+        },
+        {
+          "topic": "Use Cases in Time-Series Prediction",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Deep Unsupervised and Generative Models",
+      "topics": [
+        {
+          "topic": "Autoencoders",
+          "subtopics": [
+            "vanilla",
+            "denoising",
+            "sparse"
+          ]
+        },
+        {
+          "topic": "Restricted Boltzmann Machines (RBMs)",
+          "subtopics": []
+        },
+        {
+          "topic": "Deep Belief Networks (DBNs)",
+          "subtopics": []
+        },
+        {
+          "topic": "Kohonen Self-Organizing Maps (SOMs)",
+          "subtopics": []
+        },
+        {
+          "topic": "Hopfield Networks and associative memory",
+          "subtopics": []
+        },
+        {
+          "topic": "Generative Adversarial Networks (GANs)",
+          "subtopics": [
+            "architecture",
+            "loss",
+            "training challenges"
+          ]
+        },
+        {
+          "topic": "Variational Autoencoders (VAEs)",
+          "subtopics": []
+        },
+        {
+          "topic": "Applications of generative models",
+          "subtopics": [
+            "synthetic data",
+            "deepfakes",
+            "style transfer"
+          ]
+        }
+      ]
+    }
+  ],
+  "forbidden_module_or_topic_terms": [
+    "Continuous Assessment",
+    "Mid-Term",
+    "Midterm",
+    "End Term",
+    "End-Term",
+    "Session",
+    "REFERENCE MATERIALS",
+    "Goodfellow",
+    "PO1",
+    "Program Integration"
+  ],
+  "expected_warnings": [],
+  "lab_items": 0
+}

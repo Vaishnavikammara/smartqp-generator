@@ -1,3 +1,13 @@
+# SmartQP: demo sprint update (2026-11-15)
+
+- **Quick start (Windows):** `setup.bat`, then `scripts\demo_start.ps1` (OTP off, offline question engine), open http://localhost:8000. Demo logins: see `docs/DEMO_SCRIPT.md`.
+- **Course-plan extraction** reads document structure (tables, sections) and asks faculty to confirm the syllabus before generation. Both real plans extract at 100% for COs, modules, topics and subtopics (`docs/EXTRACTION_REPORT.md`).
+- **Questions** are syllabus-grounded and examiner-style, with L1 to L6 Bloom codes, verified numericals, a quality gate and set-equivalence checks (`docs/QUESTION_QUALITY_REPORT.md`).
+- Docs: `docs/USER_GUIDE.md`, `docs/TECHNICAL_GUIDE.md`, `docs/SETUP_WINDOWS.md`, `docs/DEMO_SCRIPT.md`, `docs/KNOWN_LIMITATIONS.md`.
+- Check: `powershell -ExecutionPolicy Bypass -File scriptserify.ps1`; full flow without a browser: `venv\Scripts\python.exe scriptsehearse.py`.
+
+---
+
 # SmartQP – AI-Based Intelligent Question Paper Generation System
 
 SmartQP is an end-to-end, modern, accessible, and intelligent web application designed for university faculty members to generate curriculum-aligned, syllabus-grounded, multi-set examination question papers with automated non-repetition, Bloom's Taxonomy tagging, and one-click PDF/DOCX exports.

@@ -5,7 +5,7 @@ from typing import List, Optional, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from pydantic import BaseModel
 
-from app.auth import get_current_user
+from app.auth import get_current_user, get_current_user_optional
 from app.models import User
 from app.config import UPLOAD_DIR
 from app.services.template_service import (
@@ -30,7 +30,7 @@ class CustomTemplateCreate(BaseModel):
 
 @router.get("", response_model=List[Dict[str, Any]])
 def list_templates():
-    """Returns all available institute templates (built-in presets and custom uploaded)."""
+    """Returns only user-uploaded institute templates. Built-in defaults are not listed unless uploaded."""
     return get_all_templates()
 
 
@@ -43,21 +43,22 @@ def get_template_details(template_id: str):
 @router.post("/upload")
 async def upload_institute_template(
     file: UploadFile = File(...),
-    current_user: User = Depends(get_current_user)
+    current_user: Optional[User] = Depends(get_current_user_optional)
 ):
     """
-    Upload an institute question paper template (.docx or .txt).
+    Upload an institute question paper template (.docx, .doc, .txt, or .pdf).
     Extracts headers, instructions, USN configuration, and registers it.
     """
     filename = file.filename or "template.docx"
     ext = Path(filename).suffix.lower()
-    if ext not in [".docx", ".doc", ".txt"]:
+    if ext not in [".docx", ".doc", ".txt", ".pdf"]:
         raise HTTPException(
             status_code=400,
-            detail="Unsupported template format. Please upload a .docx Word document or .txt template."
+            detail="Unsupported template format. Please upload a .docx, .doc, .pdf, or .txt template."
         )
 
-    temp_path = UPLOAD_DIR / f"inst_tpl_{current_user.id}_{filename}"
+    uid = current_user.id if current_user else "faculty"
+    temp_path = UPLOAD_DIR / f"inst_tpl_{uid}_{filename}"
     try:
         with open(temp_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
@@ -80,11 +81,12 @@ async def upload_institute_template(
 @router.post("/custom")
 def create_custom_template(
     payload: CustomTemplateCreate,
-    current_user: User = Depends(get_current_user)
+    current_user: Optional[User] = Depends(get_current_user_optional)
 ):
     """Save user-configured institute template parameters."""
     tpl_dict = payload.model_dump()
-    tpl_id = f"custom_user_{current_user.id}_{abs(hash(payload.header_title)) % 10000}"
+    uid = current_user.id if current_user else "faculty"
+    tpl_id = f"custom_user_{uid}_{abs(hash(payload.header_title)) % 10000}"
     tpl_dict["id"] = tpl_id
     register_custom_template(tpl_dict)
     return {

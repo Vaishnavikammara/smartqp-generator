@@ -1,0 +1,28 @@
+DEPARTMENT OF ELECTRONICS AND COMMUNICATION
+Subject: Computer Networks    Subject Code: ECE3104    Semester: VI   Credits: 4
+
+UNIT-I  INTRODUCTION AND PHYSICAL LAYER  (8 Hours)
+Network topologies, OSI reference model, TCP/IP model, Transmission media, Switching techniques.
+
+UNIT-II  DATA LINK LAYER  (9 Hours)
+Framing, Error detection - CRC, Hamming code; Flow control - Stop and wait, Sliding window; MAC protocols - ALOHA, CSMA/CD.
+
+UNIT-III  NETWORK LAYER  (10 Hours)
+IPv4 addressing, Subnetting and CIDR; Routing algorithms - Distance vector, Link state, Dijkstra; IPv6.
+
+UNIT-IV  TRANSPORT AND APPLICATION LAYER  (9 Hours)
+UDP, TCP connection management, Congestion control; DNS, HTTP, SMTP.
+
+Weekly Teaching Schedule
+Week 1: Network topologies
+Week 2: OSI model
+Week 3: Framing and CRC
+
+COURSE OUTCOMES
+CO1 Describe layered network architectures.
+CO2 Apply error detection and flow control techniques.
+CO3 Analyze routing algorithms and IP addressing schemes.
+CO4 Explain transport-layer protocols and congestion control.
+
+REFERENCES
+1. A. S. Tanenbaum, Computer Networks, Pearson.

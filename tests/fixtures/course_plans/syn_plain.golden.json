@@ -1,0 +1,128 @@
+{
+  "file": "syn_plain.txt",
+  "details": {
+    "course_code": "CS2101",
+    "course_name": "Data Structures and Algorithms",
+    "credits": "3-1-0-4",
+    "semester": "III"
+  },
+  "course_outcomes": [
+    {
+      "code": "CO1",
+      "description": "Describe the basic data structures and their operations.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO2",
+      "description": "Apply sorting and searching algorithms to solve problems.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO3",
+      "description": "Analyse the time complexity of recursive algorithms.",
+      "bloom_hint": ""
+    },
+    {
+      "code": "CO4",
+      "description": "Design graph algorithms for shortest path problems.",
+      "bloom_hint": ""
+    }
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Linear Data Structures",
+      "topics": [
+        {
+          "topic": "Arrays",
+          "subtopics": [
+            "insertion",
+            "deletion"
+          ]
+        },
+        {
+          "topic": "Linked Lists",
+          "subtopics": [
+            "singly linked lists",
+            "doubly linked lists"
+          ]
+        },
+        {
+          "topic": "Stacks and Queues",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Sorting and Searching",
+      "topics": [
+        {
+          "topic": "Sorting algorithms",
+          "subtopics": [
+            "bubble sort",
+            "merge sort",
+            "quick sort"
+          ]
+        },
+        {
+          "topic": "Binary search",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Recursion and Complexity",
+      "topics": [
+        {
+          "topic": "Recurrence relations",
+          "subtopics": []
+        },
+        {
+          "topic": "Master theorem",
+          "subtopics": []
+        },
+        {
+          "topic": "Asymptotic notation",
+          "subtopics": [
+            "Big O",
+            "Omega",
+            "Theta"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Graph Algorithms",
+      "topics": [
+        {
+          "topic": "Graph representation",
+          "subtopics": [
+            "adjacency matrix",
+            "adjacency list"
+          ]
+        },
+        {
+          "topic": "Shortest paths",
+          "subtopics": [
+            "Dijkstra",
+            "Bellman-Ford"
+          ]
+        },
+        {
+          "topic": "Minimum spanning trees",
+          "subtopics": []
+        }
+      ]
+    }
+  ],
+  "forbidden_module_or_topic_terms": [
+    "Mid-Term",
+    "Cormen"
+  ],
+  "expected_warnings": [],
+  "lab_items": 0,
+  "synthetic": true
+}

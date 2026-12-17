@@ -1,0 +1,267 @@
+{
+  "file": "CAI3400_Image_Processing.docx",
+  "details": {
+    "course_code": "CAI3400",
+    "course_name": "Image Processing and Analysis",
+    "credits": "2-0-2-3",
+    "contact_hours": 60,
+    "course_in_charge": "Dr. Yamanappa",
+    "prerequisites": "NILL",
+    "semester": "V/III",
+    "academic_year": "2026-27 ODD",
+    "department": "Department of Artificial Intelligence and Robotics"
+  },
+  "course_outcomes": [
+    {
+      "code": "CO1",
+      "description": "Describe the key concepts of digital image formation, acquisition, and basic transformations.",
+      "bloom_hint": "Understand"
+    },
+    {
+      "code": "CO2",
+      "description": "Apply enhancement techniques in spatial and frequency domains to improve image quality.",
+      "bloom_hint": "Apply"
+    },
+    {
+      "code": "CO3",
+      "description": "Use segmentation and morphological operations to separate and analyze image regions.",
+      "bloom_hint": "Apply"
+    },
+    {
+      "code": "CO4",
+      "description": "Interpret image features for classification and object identification tasks.",
+      "bloom_hint": "Apply"
+    },
+    {
+      "code": "CO5",
+      "description": "Implement basic image processing functions using Python and OpenCV for practical applications.",
+      "bloom_hint": "Apply"
+    }
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Introduction to Image Processing",
+      "topics": [
+        {
+          "topic": "Basics of digital images",
+          "subtopics": [
+            "pixels",
+            "resolution",
+            "color models"
+          ]
+        },
+        {
+          "topic": "Image acquisition, sampling, and quantization",
+          "subtopics": []
+        },
+        {
+          "topic": "Intensity transformation functions and histogram operations",
+          "subtopics": []
+        },
+        {
+          "topic": "Basic geometric transformations",
+          "subtopics": [
+            "scaling",
+            "rotation",
+            "translation"
+          ]
+        },
+        {
+          "topic": "AI Perspective",
+          "subtopics": [
+            "Introduction to CNN-based representations vs. classical transforms"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Image Enhancement and Restoration",
+      "topics": [
+        {
+          "topic": "Enhancement in spatial domain",
+          "subtopics": [
+            "contrast stretching",
+            "histogram equalization"
+          ]
+        },
+        {
+          "topic": "Filtering techniques",
+          "subtopics": [
+            "smoothing filters",
+            "sharpening filters"
+          ]
+        },
+        {
+          "topic": "Frequency domain enhancement using Fourier Transform",
+          "subtopics": []
+        },
+        {
+          "topic": "Noise models and image degradation",
+          "subtopics": []
+        },
+        {
+          "topic": "Restoration methods including inverse filtering and Wiener filtering",
+          "subtopics": []
+        },
+        {
+          "topic": "AI Perspective",
+          "subtopics": [
+            "AI-based denoising (DnCNN, Autoencoders)",
+            "AI-based super-resolution (ESRGAN)"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Image Compression and Representation for Analysis",
+      "topics": [
+        {
+          "topic": "Edge detection methods",
+          "subtopics": [
+            "Sobel",
+            "Prewitt",
+            "Canny"
+          ]
+        },
+        {
+          "topic": "Thresholding techniques",
+          "subtopics": [
+            "global",
+            "adaptive",
+            "Otsu's method"
+          ]
+        },
+        {
+          "topic": "Region-based segmentation",
+          "subtopics": [
+            "region growing",
+            "splitting and merging"
+          ]
+        },
+        {
+          "topic": "Morphological operations",
+          "subtopics": [
+            "erosion",
+            "dilation",
+            "opening",
+            "closing"
+          ]
+        },
+        {
+          "topic": "Shape analysis and processing of binary images",
+          "subtopics": []
+        },
+        {
+          "topic": "AI Perspective",
+          "subtopics": [
+            "Semantic segmentation using pretrained U-Net",
+            "Comparative study: AI vs classical segmentation"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Image Analysis and Applications",
+      "topics": [
+        {
+          "topic": "Feature extraction",
+          "subtopics": [
+            "color",
+            "texture",
+            "shape descriptors"
+          ]
+        },
+        {
+          "topic": "Texture analysis using statistical and structural methods",
+          "subtopics": []
+        },
+        {
+          "topic": "Object recognition using descriptors and matching techniques",
+          "subtopics": []
+        },
+        {
+          "topic": "Applications in biomedical imaging, satellite image analysis, and industrial automation",
+          "subtopics": []
+        },
+        {
+          "topic": "Introduction to OpenCV-based projects and datasets for image analysis",
+          "subtopics": []
+        },
+        {
+          "topic": "AI Perspective",
+          "subtopics": [
+            "Deep feature extraction (ResNet, VGG)",
+            "Object detection with YOLO/SSD",
+            "AI-based anomaly detection"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "AI-based Image Processing Techniques",
+      "topics": [
+        {
+          "topic": "Introduction to Deep Learning for Image Processing",
+          "subtopics": []
+        },
+        {
+          "topic": "CNN Architectures overview",
+          "subtopics": [
+            "VGG",
+            "ResNet",
+            "MobileNet"
+          ]
+        },
+        {
+          "topic": "Transfer Learning for feature extraction",
+          "subtopics": []
+        },
+        {
+          "topic": "Image classification using pretrained networks",
+          "subtopics": []
+        },
+        {
+          "topic": "Object detection with YOLO/SSD",
+          "subtopics": []
+        },
+        {
+          "topic": "Semantic segmentation with U-Net",
+          "subtopics": []
+        },
+        {
+          "topic": "Image generation using GANs (Generative Adversarial Networks)",
+          "subtopics": []
+        },
+        {
+          "topic": "AI-based super-resolution (ESRGAN, RealSR)",
+          "subtopics": []
+        },
+        {
+          "topic": "Hands-on labs using PyTorch/TensorFlow + OpenCV",
+          "subtopics": []
+        }
+      ]
+    }
+  ],
+  "forbidden_module_or_topic_terms": [
+    "Continuous Assessment",
+    "Mid-Term",
+    "Midterm",
+    "End Term",
+    "Number of Sessions",
+    "Gonzalez",
+    "Experiment",
+    "PO1"
+  ],
+  "expected_warnings": [
+    "title_content_mismatch:module_3",
+    "possible_typo:prerequisites",
+    "lab_content_present:lab"
+  ],
+  "lab_items": 15
+}

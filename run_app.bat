@@ -1,5 +1,5 @@
 @echo off
-echo Starting SmartQP Server...
-call "venv\Scripts\activate.bat"
-python run_app.py
-pause
+cd /d "%~dp0"
+rem OTP verification is ON
+set SMARTQP_DISABLE_OTP=false
+call run.bat
